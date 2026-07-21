@@ -67,3 +67,15 @@ Lastly, select **Open** and the package will be loaded into your project and Uni
 ![Loaded](Images~/QSG004.png)
 
 Your project can now take advantage of the features associated with the plug-in(s).
+
+### Extra step (ForthStar/BlastAway project)
+
+In Blast League project there are 3 wrapper bundles inside `Assets/Apple Plug-In Support/Editor/PlayModeSupport/`
+These need to be updated in sync with the packages.
+
+For each of the corresponding packages you're building (Core, CoreHaptics, GameKit), go into its `plug-ins/Apple.*/Native/` subfolder and open the `.xcodeproj` file in Xcode. Choose **Project -> Build**, then look for the `.bundle` file generated:
+- `Apple.Core/Apple.Core_Unity/Assets/Apple.Core/NativeLibraries~/Release/macOS/AppleCoreNativeMac.bundle`
+- `Apple.CoreHaptics/Apple.CoreHaptics_Unity/Assets/Apple.CoreHaptics/NativeLibraries~/Release/macOS/CoreHapticsWrapper.bundle`
+- `Apple.GameKit/Apple.GameKit_Unity/Assets/Apple.GameKit/NativeLibraries~/Release/macOS/GameKitWrapper.bundle`
+
+Copy these over the existing ones in the `PlayModeSupport/` folder.
